@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Price List - MeltedCakes</title>
+    <link rel="stylesheet" href="css/Style.css">
+</head>
+<body>
+    <!-- 1. Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">🍰 MeltedCakes</div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#featured">Featured</a></li>
+                <li><a href="pricelist.html" class="active">Price List</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Price List Hero Section -->
+        <section id="pricelist" class="pricelist-page">
+            <div class="pricelist-hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>Complete Cake Price List</h1>
+                    <p class="hero-subtitle">Find the perfect cake at the perfect price</p>
+                    <p class="hero-description">Browse our comprehensive selection of handmade cakes with transparent pricing for all sizes</p>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="pricelist-controls">
+                <div class="search-box">
+                    <input type="text" id="cakeSearch" placeholder="🔍 Search cake flavors..." onkeyup="filterCakes()">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByCategory('all')">All Cakes</button>
+                    <button class="filter-btn" onclick="filterByCategory('regular')">Regular</button>
+                    <button class="filter-btn" onclick="filterByCategory('basic')">Basic</button>
+                    <button class="filter-btn" onclick="filterByCategory('chocolate')">Chocolate</button>
+                    <button class="filter-btn" onclick="filterByCategory('special')">Special</button>
+                </div>
+            </div>
+
+            <!-- Price List Container -->
+            <div class="pricelist-container">
+                <div class="table-info">
+                    <div class="info-item">
+                        <span class="info-icon">💡</span>
+                        <p><strong>Prices in KES</strong> - All cakes are freshly baked with premium ingredients</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🚚</span>
+                        <p><strong>Delivery Available</strong> - Same day or next day delivery in Nairobi</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✏️</span>
+                        <p><strong>Customization</strong> - All cakes can be customized to your preferences</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="price-table" id="priceTable">
+                        <thead>
+                            <tr>
+                                <th class="cake-name">Cake Type</th>
+                                <th class="cake-category">Category</th>
+                                <th class="size-header">0.5KG</th>
+                                <th class="size-header">1KG</th>
+                                <th class="size-header">1.5KG</th>
+                                <th class="size-header">2KG</th>
+                                <th class="size-header">2.5KG</th>
+                                <th class="size-header">3KG</th>
+                                <th class="size-header">3.5KG</th>
+                                <th class="size-header">4KG</th>
+                                <th class="size-header">4.5KG</th>
+                                <th class="size-header">5KG</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Regular Cakes -->
+                            <tr class="category-header" data-category="regular">
+                                <td colspan="12">
+                                    <div class="category-title">🍰 Regular Cakes</div>
+                                    <p class="category-desc">Our most popular premium flavors</p>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="passion">
+                                <td class="cake-name-cell">Passion Cake</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Passion Cake')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="white forest">
+                                <td class="cake-name-cell">White Forest</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('White Forest')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="black forest">
+                                <td class="cake-name-cell">Black Forest</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Black Forest')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="amrsulala">
+                                <td class="cake-name-cell">Amrsulala Cake</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Amrsulala Cake')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="blueberry">
+                                <td class="cake-name-cell">Blueberry</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Blueberry')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="raspberry">
+                                <td class="cake-name-cell">Raspberry</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,200</td>
+                                <td class="price">2,400</td>
+                                <td class="price">3,100</td>
+                                <td class="price highlight">3,600</td>
+                                <td class="price">4,300</td>
+                                <td class="price">4,800</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,100</td>
+                                <td class="price">6,600</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,200</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Raspberry')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="regular" data-search="tiramisu">
+                                <td class="cake-name-cell">Tiramisu</td>
+                                <td><span class="badge badge-regular">Regular</span></td>
+                                <td class="price">1,200</td>
+                                <td class="price">2,100</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,500</td>
+                                <td class="price">4,100</td>
+                                <td class="price">4,500</td>
+                                <td class="price">5,200</td>
+                                <td class="price">5,800</td>
+                                <td class="price">6,200</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>6,700</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Tiramisu')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Basic Flavours -->
+                            <tr class="category-header" data-category="basic">
+                                <td colspan="12">
+                                    <div class="category-title">🌟 Basic Flavours</div>
+                                    <p class="category-desc">Affordable classics for everyone</p>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="basic" data-search="vanilla">
+                                <td class="cake-name-cell">Vanilla</td>
+                                <td><span class="badge badge-basic">Basic</span></td>
+                                <td class="price">800</td>
+                                <td class="price">1,500</td>
+                                <td class="price">2,000</td>
+                                <td class="price highlight">2,700</td>
+                                <td class="price">3,300</td>
+                                <td class="price">4,000</td>
+                                <td class="price">4,500</td>
+                                <td class="price">5,100</td>
+                                <td class="price">5,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>6,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Vanilla')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="basic" data-search="marble">
+                                <td class="cake-name-cell">Marble</td>
+                                <td><span class="badge badge-basic">Basic</span></td>
+                                <td class="price">900</td>
+                                <td class="price">1,800</td>
+                                <td class="price">2,300</td>
+                                <td class="price highlight">3,000</td>
+                                <td class="price">3,700</td>
+                                <td class="price">4,300</td>
+                                <td class="price">4,800</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,000</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>6,500</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Marble')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="basic" data-search="strawberry">
+                                <td class="cake-name-cell">Strawberry</td>
+                                <td><span class="badge badge-basic">Basic</span></td>
+                                <td class="price">900</td>
+                                <td class="price">1,800</td>
+                                <td class="price">2,300</td>
+                                <td class="price highlight">3,000</td>
+                                <td class="price">3,700</td>
+                                <td class="price">4,300</td>
+                                <td class="price">4,800</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,000</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>6,500</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Strawberry')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="basic" data-search="caramel">
+                                <td class="cake-name-cell">Caramel</td>
+                                <td><span class="badge badge-basic">Basic</span></td>
+                                <td class="price">900</td>
+                                <td class="price">2,500</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">4,000</td>
+                                <td class="price">5,000</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,500</td>
+                                <td class="price">7,500</td>
+                                <td class="price">8,500</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>10,000</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Caramel')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Chocolate Cakes -->
+                            <tr class="category-header" data-category="chocolate">
+                                <td colspan="12">
+                                    <div class="category-title">🍫 Chocolate Cakes</div>
+                                    <p class="category-desc">Rich and decadent chocolate flavors</p>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="chocolate" data-search="chocolate">
+                                <td class="cake-name-cell">Chocolate</td>
+                                <td><span class="badge badge-chocolate">Chocolate</span></td>
+                                <td class="price">900</td>
+                                <td class="price">1,800</td>
+                                <td class="price">2,300</td>
+                                <td class="price highlight">3,000</td>
+                                <td class="price">3,500</td>
+                                <td class="price">4,100</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,000</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>6,200</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Chocolate')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="chocolate" data-search="chocolate orange">
+                                <td class="cake-name-cell">Chocolate Orange</td>
+                                <td><span class="badge badge-chocolate">Chocolate</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,300</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,600</td>
+                                <td class="price">4,200</td>
+                                <td class="price">4,700</td>
+                                <td class="price">5,300</td>
+                                <td class="price">6,000</td>
+                                <td class="price">6,600</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,100</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Chocolate Orange')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="chocolate" data-search="chocolate fudge">
+                                <td class="cake-name-cell">Chocolate Fudge</td>
+                                <td><span class="badge badge-chocolate">Chocolate</span></td>
+                                <td class="price">1,600</td>
+                                <td class="price">2,500</td>
+                                <td class="price">3,200</td>
+                                <td class="price highlight">3,700</td>
+                                <td class="price">4,400</td>
+                                <td class="price">5,000</td>
+                                <td class="price">5,500</td>
+                                <td class="price">6,500</td>
+                                <td class="price">7,000</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>7,500</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Chocolate Fudge')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Special Cakes -->
+                            <tr class="category-header" data-category="special">
+                                <td colspan="12">
+                                    <div class="category-title">✨ Special Cakes</div>
+                                    <p class="category-desc">Premium & custom creations</p>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="special" data-search="rainbow">
+                                <td class="cake-name-cell">Rainbow Cake</td>
+                                <td><span class="badge badge-special">Special</span></td>
+                                <td class="price">2,000</td>
+                                <td class="price">3,000</td>
+                                <td class="price">4,000</td>
+                                <td class="price highlight">5,000</td>
+                                <td class="price">6,000</td>
+                                <td class="price">7,000</td>
+                                <td class="price">8,000</td>
+                                <td class="price">9,000</td>
+                                <td class="price">10,000</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>11,000</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Rainbow Cake')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="special" data-search="bubble gum">
+                                <td class="cake-name-cell">Bubble Gum</td>
+                                <td><span class="badge badge-special">Special</span></td>
+                                <td class="price">1,100</td>
+                                <td class="price">2,000</td>
+                                <td class="price">2,500</td>
+                                <td class="price highlight">3,800</td>
+                                <td class="price">4,900</td>
+                                <td class="price">6,000</td>
+                                <td class="price">7,100</td>
+                                <td class="price">8,200</td>
+                                <td class="price">9,300</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>10,400</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Bubble Gum')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="cake-row" data-category="special" data-search="dream caramel">
+                                <td class="cake-name-cell">Dream C. Caramel</td>
+                                <td><span class="badge badge-special">Special</span></td>
+                                <td class="price">1,600</td>
+                                <td class="price">2,500</td>
+                                <td class="price">3,000</td>
+                                <td class="price highlight">3,800</td>
+                                <td class="price">4,900</td>
+                                <td class="price">6,000</td>
+                                <td class="price">7,100</td>
+                                <td class="price">8,200</td>
+                                <td class="price">9,300</td>
+                                <td class="price">
+                                    <div class="cake-actions">
+                                        <span>11,500</span>
+                                        <button class="order-btn" onclick="openOrderModalWithCake('Dream C. Caramel')">Order</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <p><strong>💰 Most Popular Size:</strong> 2KG (highlighted in table) - Perfect for 6-10 people</p>
+                    <p><strong>📞 Custom Orders:</strong> Contact us for bulk orders or custom designs</p>
+                </div>
+            </div>
+
+            <!-- Call to Action Section -->
+            <div class="pricelist-cta">
+                <h2>Ready to Order Your Cake?</h2>
+                <p>Choose your favorite flavor and size from our price list</p>
+                <div class="cta-buttons">
+                    <a href="index.html#contact" class="cta-button primary">Contact Us Now</a>
+                    <a href="index.html#home" class="cta-button secondary">← Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MeltedCakes</h3>
+                <p>Crafting delicious, handmade cakes for every celebration since 2025.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#featured">Featured</a></li>
+                    <li><a href="pricelist.html">Price List</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📍 Jericho, Tinda Close, Nairobi</p>
+                <p>📞 +254 720 806 754</p>
+                <p>📞 +254 112 931 001</p>
+                <p>✉️ melalenga@gmail.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-media">
+                    <a href="https://www.facebook.com/melab%20beauty" target="_blank" class="social-link" title="Facebook">
+                        <span class="social-icon">f</span>
+                    </a>
+                    <a href="https://www.instagram.com/rank.irobbllezze" target="_blank" class="social-link" title="Instagram">
+                        <span class="social-icon">📷</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@gi..vens" target="_blank" class="social-link" title="TikTok">
+                        <span class="social-icon">♪</span>
+                    </a>
+                    <a href="https://wa.me/254720806754" target="_blank" class="social-link" title="WhatsApp">
+                        <span class="social-icon">💬</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MeltedCakes. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Admin notification button -->
+    <button id="admin-btn" class="admin-btn" title="Admin Panel">🔔 <span id="admin-badge" class="admin-badge">0</span></button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
